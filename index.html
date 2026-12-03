@@ -1,135 +1,733 @@
 
-/* ☀️ ARKis — BUTTER CREAM SUNLIGHT THEME */
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFCF4">
+<title>ARKis 2026 Memory Book</title>
+
+<style>
 :root{
   --bg:#FFFCF4;
-  --panel:#FFFEFA;
-  --pink:#FFF1B9;
-  --purple:#FFE69A;
-  --deep:#806B45;
-  --text:#67583F;
+  --white:#FFFEFA;
+  --yellow:#F6D878;
+  --gold:#C5A34F;
+  --text:#806B45;
   --muted:#AA9878;
-  --line:#F0E5C9;
-  --white:#FFFFFF;
+  --line:#EFE4D1;
 }
-
+*{box-sizing:border-box}
 body{
-  color:#67583F;
+  margin:0;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
   background:
-    radial-gradient(ellipse at 50% 0%,#FFF0B9 0%,transparent 42%),
-    radial-gradient(circle at 90% 35%,#FFF8DC 0%,transparent 30%),
+    radial-gradient(ellipse at 50% 0%,#FFF0B9,transparent 42%),
+    radial-gradient(circle at 90% 35%,#FFF8DC,transparent 30%),
     linear-gradient(150deg,#FFFCF4,#FFF9E9 55%,#FFF4D9);
 }
-
-.panel,.month{
-  background:#FFFEFA;
-  border-color:#F0E5CF;
+button,input{font:inherit}
+.page{display:none;min-height:100vh;padding:22px 14px 45px}
+.page.active{display:block}
+.wrap{max-width:760px;margin:auto}
+.panel{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:25px;
   box-shadow:0 8px 28px #CDBB8B24;
 }
-
+.kicker{font-size:10px;letter-spacing:4px;color:#B29B70}
 .brand{
+  font-size:55px;font-weight:950;letter-spacing:8px;
   background:linear-gradient(110deg,#D6B86C,#F2D98D,#C9A75B);
-  -webkit-background-clip:text;
-  color:transparent;
+  -webkit-background-clip:text;color:transparent;
 }
+.sub{font-size:10px;letter-spacing:4px;color:#B29B70}
 
-.kicker,.sub,.tiny{color:#B29B70}
-
+/* 首頁 */
+.login{
+  max-width:450px;margin:7vh auto 0;padding:30px 23px;
+  text-align:center;position:relative;overflow:hidden;
+}
+.login:before,.login:after{
+  content:"✧";position:absolute;font-size:28px;color:#E7C96F;
+}
+.login:before{left:20px;top:17px}
+.login:after{right:20px;bottom:15px}
+.deco{color:#D9BE78;letter-spacing:10px;margin:15px 0}
 .logo{
+  width:92px;height:92px;border-radius:50%;
+  border:2px solid #EEDDAF;margin:18px auto;
+  display:grid;place-items:center;position:relative;
   background:linear-gradient(145deg,#FFFFFF,#FFF4D3);
-  border-color:#EEDDAF;
   box-shadow:0 0 0 7px #FFF6DF,0 5px 24px #E6CB7C40;
 }
-.logo:before{border-color:#E7D49F}
-
+.logo:before{
+  content:"";position:absolute;inset:7px;
+  border:1px dashed #E7D49F;border-radius:50%;
+}
+.logo span{font-size:37px}
+.login h2{font-size:18px;letter-spacing:3px;margin:10px 0}
+.login p{font-size:12px;color:#A18D68;line-height:2;margin:8px 0 22px}
 .nameInput{
-  background:#FFFEFA;
-  border-color:#E9DDBF;
-  color:#776344;
+  width:100%;padding:15px;border-radius:15px;
+  border:1px solid #E9DDBF;background:#FFFEFA;
+  color:#776344;text-align:center;letter-spacing:3px;outline:none;
 }
-.nameInput:focus{
-  border-color:#E7C96F;
-  box-shadow:0 0 0 3px #F8E7AE66;
-}
+.nameInput:focus{border-color:#E7C96F;box-shadow:0 0 0 3px #F8E7AE66}
 .nameInput::placeholder{color:#C3B18B}
-
 .primary,.done,.download{
+  border:0;border-radius:40px;
   background:linear-gradient(110deg,#FFF4C9,#F8E5A3,#FFEFC0);
-  color:#80683D;
+  color:#80683D;font-weight:900;letter-spacing:2px;
   box-shadow:0 7px 20px #E6CD8245;
 }
+.primary{width:100%;padding:15px;margin-top:13px}
+.tiny{font-size:9px;color:#B29B70;margin-top:19px;letter-spacing:2px}
 
+/* 頁面標題 */
+.topline{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;margin-bottom:18px;
+}
+.smallbrand{font-size:21px;font-weight:950;letter-spacing:4px;color:#B99B59}
+.smallbrand small{
+  display:block;font-size:8px;color:#B49F78;
+  letter-spacing:3px;margin-top:3px;
+}
 .ghost{
-  background:#FFFEFA;
-  border-color:#EDE1C6;
-  color:#9A8257;
+  border:1px solid #EDE1C6;background:#FFFEFA;
+  color:#9A8257;border-radius:30px;padding:9px 13px;font-size:11px;
 }
-
-.progress{background:#F2EAD7}
+.sectionTitle{font-size:22px;letter-spacing:3px;margin:0 0 5px}
+.hint{font-size:11px;color:#AA9878;margin:0 0 15px}
+.progress{
+  height:6px;background:#F2EAD7;border-radius:9px;
+  overflow:hidden;margin:12px 0 17px;
+}
 .progress i{
+  display:block;height:100%;width:0;
   background:linear-gradient(90deg,#F7D976,#EFC75F,#FFE9A6);
+  border-radius:9px;
 }
 
+/* 月份活動：一月到十二月直向 */
+.months{display:block}
 .month{
-  background:#FFFEFC;
-  border-color:#EFE4D1;
+  margin-bottom:18px;padding:17px 15px 12px;
+  background:#FFFEFC;border:1px solid #EFE4D1;
+  border-radius:28px;box-shadow:0 8px 22px #CDBB8B24;
 }
-.monthName:after{color:#E7C96F}
-.monthNo{color:#B4A17C}
-
-.event{border-bottom-color:#F0E8D9}
+.monthHead{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:0 1px 12px;margin-bottom:5px;
+}
+.monthName{font-size:21px;font-weight:950;letter-spacing:2px}
+.monthName:after{content:" ✿";color:#E7C96F}
+.monthNo{font-size:11px;color:#B4A17C}
+.event{
+  display:flex;gap:11px;align-items:flex-start;
+  padding:15px 9px;margin:7px 0;border-radius:22px;
+  border:1px solid transparent;border-bottom:1px dashed #F0E8D9;
+  transition:background .2s,transform .2s;
+}
 .event.selected{
   background:linear-gradient(110deg,#FFF8DE,#FFF0B9);
-  border-color:#F2E2AF;
+  border:1px solid #F2E2AF;
   box-shadow:inset 0 1px #FFFFFF;
 }
-.event input{border-color:#E6D7B5}
+.event input{
+  appearance:none;flex:0 0 39px;width:39px;height:39px;
+  border:3px solid #E6D7B5;border-radius:13px;
+  margin:3px 0 0;background:#fff;position:relative;
+}
 .event input:checked{
   background:linear-gradient(135deg,#F5D778,#EBC45C);
   border-color:#E6C15E;
 }
-.event input:checked:after{color:#fff}
-.evTitle{color:#786746}
-.evMeta{color:#A18D68}
-.attendance{color:#927B51}
-
+.event input:checked:after{
+  content:"✓";position:absolute;left:7px;top:0;
+  color:white;font-size:25px;font-weight:900;
+}
+.evText{flex:1;min-width:0}
+.evTitle{font-size:14px;font-weight:850;line-height:1.65;color:#786746}
+.evMeta{font-size:12px;color:#A18D68;margin-top:5px;line-height:1.6}
+.attendance{font-size:17px;line-height:1.7;margin-top:7px;word-break:break-all}
 .stampMark{
-  filter:drop-shadow(0 2px 4px #D8B85B55);
+  display:none;align-self:flex-start;font-size:24px;
+  transform:rotate(12deg);filter:drop-shadow(0 2px 4px #D8B85B55);
+}
+.event.selected .stampMark{display:block;animation:stamp .35s ease-out}
+@keyframes stamp{
+  0%{transform:scale(2) rotate(-25deg);opacity:0}
+  75%{transform:scale(.85) rotate(15deg)}
+  100%{transform:scale(1) rotate(12deg);opacity:1}
+}
+.done{
+  position:sticky;bottom:10px;width:100%;
+  padding:17px;font-size:15px;box-shadow:0 8px 25px #E6CD8245;
 }
 
-.summaryHead,.stat,.block{
-  background:#FFFEFA;
-  border-color:#EFE4D1;
+/* 年度總結：精簡版 */
+.summaryHead{
+  padding:16px 18px;margin-bottom:10px;
+  display:flex;justify-content:space-between;align-items:center;
 }
-.summaryHead h2{color:#806B45}
-.summaryHead p{color:#B09A70}
-.stat b{color:#C5A34F}
-.stat span{color:#AA9877}
-
-.blockTitle{color:#8B744B}
-.blockTitle small{color:#B3A17E}
-
-.member{border-bottom-color:#F1E8D8}
-.memberName{color:#806B45}
-.memberCount{color:#AA956B}
-
-.cells{background:#F3EBDD}
-.cell{background:#F0E9DC;border-right-color:#FFFEFA}
-.cell.on{
-  background:linear-gradient(180deg,#FFE79A,#EBC85F);
+.summaryHead h2{font-size:18px;letter-spacing:2px;margin:0;color:#806B45}
+.summaryHead p{font-size:9px;color:#B09A70;margin:5px 0 0;letter-spacing:2px}
+.seal{font-size:27px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat{
+  padding:12px 5px;text-align:center;
+  border:1px solid #EFE4D1;border-radius:17px;background:#FFFEFA;
 }
+.stat b{font-size:22px;display:block;color:#C5A34F}
+.stat span{font-size:9px;color:#AA9877;letter-spacing:1px}
+.block{
+  padding:15px;margin-bottom:11px;background:#FFFEFA;
+  border:1px solid #EFE4D1;border-radius:22px;
+}
+.blockTitle{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:10px;font-size:12px;letter-spacing:2px;color:#8B744B;
+}
+.blockTitle small{font-size:9px;color:#B3A17E;letter-spacing:0}
 
-.stampWall{border-top-color:#EDE0C2}
+/* 圓形動物印章 */
+.member{padding:10px 0;border-bottom:1px solid #F1E8D8}
+.member:last-child{border:0}
+.member button{
+  all:unset;display:block;width:100%;cursor:pointer;
+}
+.memberTop{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:7px;
+}
+.memberName{
+  display:flex;align-items:center;gap:9px;
+  color:#806B45;font-weight:800;font-size:12px;
+}
+.memberName em{
+  font-style:normal;width:43px;height:43px;flex:0 0 43px;
+  display:grid;place-items:center;border-radius:50%;font-size:23px;
+  background:radial-gradient(circle at 35% 25%,#FFFFFF,#FFF0BD);
+  border:2px solid #EBD48C;
+  box-shadow:0 3px 0 #E6D5A9,0 4px 12px #E6CB7C55;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.member button:active .memberName em{
+  transform:scale(.86);box-shadow:0 1px 0 #E6D5A9;
+}
+.memberCount{font-size:10px;color:#AA956B}
+
+/* 50 格連成一條 */
+.cells{
+  display:flex;width:100%;height:8px;
+  overflow:hidden;border-radius:4px;background:#F3EBDD;
+}
+.cell{
+  flex:1;min-width:0;height:8px;
+  background:#F0E9DC;border-right:1px solid #FFFEFA;
+}
+.cell.on{background:linear-gradient(180deg,#FFE79A,#EBC85F)}
+
+/* 點擊動物展開的收藏印章 */
+.stampWall{
+  display:none;padding:10px 4px 3px;margin-top:8px;
+  border-top:1px dashed #EDE0C2;
+  grid-template-columns:repeat(10,1fr);gap:5px;
+}
+.stampWall.open{display:grid}
 .stamp{
-  border-color:#EBD99F;
-  color:#B18B35;
-  background:#FFFAE9;
+  height:29px;border:1px solid #EBD99F;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;color:#B18B35;
+  background:radial-gradient(circle,#FFFDF5,#FFF1C9);
 }
+.stamp.empty{opacity:.22}
 
-.track{background:#F1E9D8}
+/* 月份統計 */
+.monthBars{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.mbar{font-size:9px;color:#A18D69}
+.mbar b{display:block;font-size:10px;color:#8C744D;margin-bottom:4px}
+.track{height:5px;background:#F1E9D8;border-radius:5px;overflow:hidden;margin-top:4px}
 .track i{
-  background:linear-gradient(90deg,#F5D777,#E7BE55);
+  display:block;height:100%;
+  background:linear-gradient(90deg,#F5D777,#E7BE55);border-radius:5px;
+}
+.cityline{font-size:11px;line-height:2.1;color:#A28D69}
+.cityline b{color:#806B45;font-weight:700}
+.download{width:100%;padding:14px;margin:2px 0 12px;font-size:13px}
+.footer{font-size:9px;text-align:center;color:#B3A17F;line-height:1.8;padding:10px 0 18px}
+
+/* 💋 動畫 */
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.kiss{position:absolute;animation:float 1.05s ease-out forwards;font-size:25px}
+@keyframes float{
+  0%{opacity:0;transform:translateY(8px) scale(.45) rotate(-15deg)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translateY(-85px) scale(1.35) rotate(15deg)}
+}
+@media(max-width:390px){
+  .month{padding:14px 10px 10px}
+  .event{gap:8px;padding:13px 6px}
+  .event input{flex-basis:35px;width:35px;height:35px}
+  .evTitle{font-size:13px}
+  .attendance{font-size:15px}
+  .monthBars{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+<div id="fx"></div>
+
+<!-- 首頁 -->
+<section id="loginPage" class="page active">
+  <div class="wrap">
+    <div class="login panel">
+      <div class="kicker">THE YEAR IN OUR MEMORY</div>
+      <div class="brand">ARKis</div>
+      <div class="sub">2026 · MEMORY BOOK</div>
+      <div class="deco">✧ ───── ✧</div>
+      <div class="logo"><span>💋</span></div>
+      <h2>把今年的回憶，收藏起來</h2>
+      <p>每一場相遇，都是值得留下的印記。<br>輸入你的名字，開啟專屬收藏簿。</p>
+      <input id="username" class="nameInput" maxlength="18"
+        placeholder="輸入你的名字 ✿" autocomplete="off">
+      <button class="primary" onclick="enter()">開啟我的收藏　✧</button>
+      <div class="tiny">ARKis 2026 · 50 MOMENTS · MADE WITH LOVE</div>
+    </div>
+  </div>
+</section>
+
+<!-- 活動勾選 -->
+<section id="checkPage" class="page">
+  <div class="wrap">
+    <div class="topline">
+      <div class="smallbrand">ARKis<small>2026 MEMORY BOOK</small></div>
+      <button class="ghost" onclick="backHome()">更換名字</button>
+    </div>
+    <div class="sectionTitle">我的活動紀錄 ✿</div>
+    <div class="hint" id="hello"></div>
+    <div class="progress"><i id="progressFill"></i></div>
+    <div class="topline">
+      <span class="hint" id="progressText">已收藏 0 / 50 場</span>
+      <span class="kicker">01 — 50</span>
+    </div>
+    <div id="eventList" class="months"></div>
+    <button class="done" onclick="finish()">完成，看看我的年度回顧 ✦</button>
+    <div class="footer">勾選你參與的活動，把每一場回憶收藏起來。</div>
+  </div>
+</section>
+
+<!-- 年度總結 -->
+<section id="summaryPage" class="page">
+  <div class="wrap">
+    <div class="topline">
+      <div class="smallbrand">ARKis<small>2026 MEMORY BOOK</small></div>
+      <button class="ghost" onclick="editAgain()">返回修改</button>
+    </div>
+    <div class="summaryHead panel">
+      <div>
+        <h2 id="summaryName">年度收藏</h2>
+        <p>YOUR 2026 · A YEAR TO REMEMBER</p>
+      </div>
+      <div class="seal">💋</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="totalStat">0</b><span>COLLECTED</span></div>
+      <div class="stat"><b id="cityStat">0</b><span>CITIES</span></div>
+      <div class="stat"><b id="monthStat">0</b><span>ACTIVE MONTHS</span></div>
+    </div>
+
+    <div class="block panel">
+      <div class="blockTitle">
+        MEMBER STAMP COLLECTION
+        <small>點擊圓形動物印章查看收藏</small>
+      </div>
+      <div id="members"></div>
+    </div>
+
+    <div class="block panel">
+      <div class="blockTitle">MONTHLY RECORD <small>每月收藏場次</small></div>
+      <div id="monthSummary" class="monthBars"></div>
+    </div>
+
+    <div class="block panel">
+      <div class="blockTitle">PLACES WE MET <small>一起去過的地方</small></div>
+      <div id="citySummary" class="cityline"></div>
+    </div>
+
+    <button class="download" onclick="downloadSummary()">♡ 下載我的年度總結 PNG</button>
+    <div class="footer">
+      ARKis 2026 · EVERY MOMENT, KEPT IN OUR HEARTS<br>
+      紀錄只儲存在目前瀏覽器，清除瀏覽器資料可能會一併清除。
+    </div>
+  </div>
+</section>
+
+<script>
+const members=[
+  ["🦅","Alex"],["🦒","彫秦"],["🦁","Mikey"],["🐆","崇峻"],
+  ["🫎","Vin"],["🐻‍❄️","雁凱"],["🦢","東翰"],["🐍","李定"]
+];
+const all=[0,1,2,3,4,5,6,7];
+
+/* 月份、日期、活動、地點、出席成員 */
+const E=[
+[1,"1/4","出道週年見面會：一起走過的四季","台北",all],
+[1,"1/10","《We Are 我們的除夕夜》演出","台北",all],
+[1,"1/11","《最強的身體》錄製","高雄",[3,4]],
+
+[2,"2/18","台南關廟山西宮新春晚會","台南",[0,1,3,4,6,7]],
+
+[3,"3/1","Fan Meeting 高雄場","高雄",all],
+[3,"3/3","臺中媽祖國際觀光文化節 演出","台中",all],
+[3,"3/15","嘉義燈會 演出","嘉義",all],
+[3,"3/21","雲林台西明聖宮 演出","雲林",all],
+
+[4,"4/26","TPOP 偶像運動會","台北",all],
+
+[5,"5/9","ARKpocalypis: Era One 專場演唱會","台北",all],
+[5,"5/16","ELLE RUN 風格路跑","台北",all],
+[5,"5/17","苗栗藝陣文化節","苗栗",all],
+[5,"5/18","《轉過頭，幫你擦眼淚》記者會出席","台北",[1,5]],
+[5,"5/23","2026 Hito 流行音樂獎 頒獎典禮","台北",all],
+[5,"5/30","氣候行動全國聯合嘉年華","高雄",all],
+
+[6,"6/13","施華蔻 X 先喝道 一日店長 出席","台北",all],
+[6,"6/28","鐵玫瑰音樂沙龍講座 出席","桃園",[1,3]],
+
+[7,"7/4","EASE 一日店長 出席","高雄 FOCUS13",all],
+[7,"7/26","《轉過頭，幫你擦眼淚》終映會","台北",[1,5]],
+
+[8,"8/1","臺南將軍吼音樂節","台南",all],
+[8,"8/2","2026 T CONCERT /《IDOL MEET FEST 偶像相遇祭》","台北",all],
+[8,"8/8","彰化王功漁火節","彰化",all],
+[8,"8/9","2026 GO STYLE FEST","台北",all],
+[8,"8/16","野孩子音樂節","台北",all],
+[8,"8/19","宜蘭情人節","宜蘭",[0,1,2,3,4,6,7]],
+[8,"8/27","虎尾中元節 演出","雲林",all],
+[8,"8/30","《轉過頭，幫你擦眼淚》簽書會","台北",[1,5]],
+
+[9,"9/1","2026 壢之慶 演出","桃園",all],
+[9,"9/2","《危城兄弟》媒體試映會","台北",[4]],
+[9,"9/5","Atree 夏樂祭 演出","台北",all],
+[9,"9/8","2026 亞洲 U18 青棒錦標賽 中華隊 V.S 泰國隊 賽事開球","台北",all],
+[9,"9/17","創世基金會公益大使 記者會","台北",all],
+[9,"9/19","超級夜總會 錄影","台北",all],
+[9,"9/19","F.F.O《下過雨之後》握手會 主持","台北",[1]],
+[9,"9/20","臺北時裝周 演出","台北",all],
+[9,"9/26","Saturday《Draw Me Back》握手會 主持","台北",[1]],
+[9,"9/27","野森動物學校 一日助教","高雄",all],
+
+[10,"10/3","臺北時裝週 VOGUE FNO 出席","台北",all],
+[10,"10/4","咱鬥陣行簽名會","台北",all],
+[10,"10/9","《危城兄弟》大銀幕特別場","台北",[4]],
+[10,"10/17","出口音樂節 演出","台北",all],
+[10,"10/18","Dolfan 學園祭","台北",all],
+
+[11,"11/7","ARKpocalypis: The Final Chapter | Reunion X Atree","台北",all],
+[11,"11/17–20","海外宣傳行程","越南胡志明市",[1,3,5]],
+[11,"11/26","新竹中華大學校唱","新竹",all],
+
+[12,"12/5","ATT FUN 肆音樂節 演出","台北",all],
+[12,"12/12","2026 新北歡樂耶誕城 演出","新北",all],
+[12,"12/20","ARKis 2 週年聖誕派對","台北",all],
+[12,"12/31","2027 台南好Young跨年晚會","台南",all],
+[12,"12/31","跨年演出（待公布）","地點待公布",all]
+];
+
+const monthNames=[
+  "","1月","2月","3月","4月","5月","6月",
+  "7月","8月","9月","10月","11月","12月"
+];
+
+let user="";
+let checked=[];
+
+function storageKey(){
+  return "arkis_2026_"+encodeURIComponent(user);
+}
+function save(){
+  localStorage.setItem(storageKey(),JSON.stringify(checked));
+}
+function show(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function enter(){
+  const n=document.getElementById("username").value.trim();
+  if(!n){
+    document.getElementById("username").focus();
+    return;
+  }
+  user=n;
+  try{
+    checked=JSON.parse(localStorage.getItem(storageKey())||"[]");
+  }catch(e){
+    checked=[];
+  }
+  checked=checked.filter(i=>Number.isInteger(i)&&i>=0&&i<E.length);
+  document.getElementById("hello").textContent=
+    user+"，把今年參與的場次勾選起來吧。";
+  renderEvents();
+  show("checkPage");
+}
+document.getElementById("username").addEventListener("keydown",e=>{
+  if(e.key==="Enter")enter();
+});
+function backHome(){show("loginPage")}
+
+/* 活動清單 */
+function renderEvents(){
+  let html="";
+  for(let m=1;m<=12;m++){
+    const rows=E.map((e,i)=>({e,i})).filter(x=>x.e[0]===m);
+    html+=`<section class="month">
+      <div class="monthHead">
+        <span class="monthName">${monthNames[m]}</span>
+        <span class="monthNo">${rows.length} 場活動</span>
+      </div>`;
+    rows.forEach(({e,i})=>{
+      const missing=all.filter(x=>!e[4].includes(x));
+      const animals=missing.length
+        ?"🈚️"+missing.map(x=>members[x][0]).join("")
+        :members.map(x=>x[0]).join("");
+      html+=`
+        <label class="event ${checked.includes(i)?"selected":""}" id="event${i}">
+          <input type="checkbox"
+            ${checked.includes(i)?"checked":""}
+            onchange="toggle(${i},this.checked)">
+          <span class="evText">
+            <span class="evTitle">✦ ${e[1]}　${e[2]}</span>
+            <span class="evMeta">📍 ${e[3]}</span>
+            <span class="evMeta">出席：
+              <span class="attendance">${animals}</span>
+            </span>
+          </span>
+          <span class="stampMark">💋</span>
+        </label>`;
+    });
+    html+="</section>";
+  }
+  document.getElementById("eventList").innerHTML=html;
+  updateProgress();
+}
+function toggle(i,on){
+  checked=on
+    ?[...new Set([...checked,i])]
+    :checked.filter(x=>x!==i);
+  save();
+  const card=document.getElementById("event"+i);
+  card.classList.toggle("selected",on);
+  card.querySelector(".stampMark").style.display=on?"block":"none";
+  if(on)kiss();
+  updateProgress();
+}
+function updateProgress(){
+  document.getElementById("progressText").textContent=
+    `已收藏 ${checked.length} / 50 場`;
+  document.getElementById("progressFill").style.width=
+    (checked.length/50*100)+"%";
 }
 
-.cityline{color:#A28D69}
-.cityline b{color:#806B45}
-.footer{color:#B3A17F}
+/* 年度總結 */
+function finish(){
+  renderSummary();
+  show("summaryPage");
+  kiss();
+}
+function editAgain(){show("checkPage")}
+
+function renderSummary(){
+  document.getElementById("summaryName").textContent=user+" 的年度收藏";
+  document.getElementById("totalStat").textContent=checked.length;
+
+  const cities=[...new Set(
+    checked.map(i=>E[i][3]).filter(x=>x!=="地點待公布")
+  )];
+  document.getElementById("cityStat").textContent=cities.length;
+
+  const active=[...new Set(checked.map(i=>E[i][0]))];
+  document.getElementById("monthStat").textContent=active.length;
+
+  let mh="";
+  for(let m=1;m<=12;m++){
+    const c=checked.filter(i=>E[i][0]===m).length;
+    mh+=`
+      <div class="mbar">
+        <b>${m}月 · ${c}</b>
+        <div class="track"><i style="width:${c/10*100}%"></i></div>
+      </div>`;
+  }
+  document.getElementById("monthSummary").innerHTML=mh;
+
+  document.getElementById("citySummary").innerHTML=
+    cities.length
+      ?cities.map(c=>`<b>${c}</b>`).join("　／　")
+      :"還沒有收藏城市";
+
+  let out="";
+  members.forEach((mem,j)=>{
+    const count=checked.filter(i=>E[i][4].includes(j)).length;
+    out+=`
+      <div class="member">
+        <button onclick="toggleWall(${j})" aria-label="查看${mem[1]}的收藏">
+          <div class="memberTop">
+            <span class="memberName"><em>${mem[0]}</em>${mem[1]}</span>
+            <span class="memberCount">${count} / 50　⌄</span>
+          </div>
+          <div class="cells">
+            ${E.map((e,i)=>`
+              <i class="cell ${
+                checked.includes(i)&&e[4].includes(j)?"on":""
+              }"></i>`).join("")}
+          </div>
+        </button>
+        <div class="stampWall" id="wall${j}">
+          ${E.map((e,i)=>`
+            <span class="stamp ${
+              checked.includes(i)&&e[4].includes(j)?"":"empty"
+            }">${
+              checked.includes(i)&&e[4].includes(j)?"✿":""
+            }</span>`).join("")}
+        </div>
+      </div>`;
+  });
+  document.getElementById("members").innerHTML=out;
+}
+
+/* 動物印章：每點一次都跳出親親 */
+function toggleWall(j){
+  document.getElementById("wall"+j).classList.toggle("open");
+  for(let i=0;i<3;i++){
+    setTimeout(()=>kiss(),i*120);
+  }
+}
+
+/* 💋 浮動特效 */
+function kiss(){
+  const fx=document.getElementById("fx");
+  const k=document.createElement("span");
+  k.className="kiss";
+  k.textContent="💋";
+  k.style.left=(18+Math.random()*64)+"%";
+  k.style.top=(35+Math.random()*45)+"%";
+  fx.appendChild(k);
+  setTimeout(()=>k.remove(),1100);
+}
+
+/* 下載年度總結圖片 */
+function downloadSummary(){
+  const scale=2;
+  const W=900;
+  const selected=checked.map(i=>E[i]);
+  const cityList=[...new Set(
+    selected.map(e=>e[3]).filter(x=>x!=="地點待公布")
+  )];
+  const activeMonths=[...new Set(selected.map(e=>e[0]))];
+  const H=500+members.length*43+selected.length*25;
+
+  const canvas=document.createElement("canvas");
+  canvas.width=W*scale;
+  canvas.height=H*scale;
+  const ctx=canvas.getContext("2d");
+  ctx.scale(scale,scale);
+
+  const grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,"#FFFCF4");
+  grad.addColorStop(1,"#FFF0C0");
+  ctx.fillStyle=grad;
+  ctx.fillRect(0,0,W,H);
+
+  function text(s,x,y,size,color,weight="normal"){
+    ctx.fillStyle=color;
+    ctx.font=`${weight} ${size}px sans-serif`;
+    ctx.fillText(s,x,y);
+  }
+  function box(x,y,w,h,r,color){
+    ctx.fillStyle=color;
+    ctx.beginPath();
+    ctx.roundRect(x,y,w,h,r);
+    ctx.fill();
+  }
+
+  box(35,30,830,130,25,"#FFFEFA");
+  text("ARKis",65,95,54,"#C5A34F","900");
+  text("2026 MEMORY BOOK",70,120,15,"#A28D69");
+  text(user+" 的年度收藏",570,80,23,"#806B45","bold");
+  text("💋",785,115,30,"#D5A64F");
+
+  [
+    ["COLLECTED",checked.length],
+    ["CITIES",cityList.length],
+    ["ACTIVE MONTHS",activeMonths.length]
+  ].forEach((a,i)=>{
+    const x=35+i*280;
+    box(x,185,265,85,18,"#FFFEFA");
+    text(String(a[1]),x+20,227,30,"#C5A34F","bold");
+    text(a[0],x+20,250,12,"#A58C62");
+  });
+
+  let y=310;
+  box(35,y,830,45,14,"#FFFEFA");
+  text("MEMBER STAMP COLLECTION",55,y+29,17,"#806B45","bold");
+  y+=65;
+
+  members.forEach((mem,j)=>{
+    const count=checked.filter(i=>E[i][4].includes(j)).length;
+    text(mem[0]+" "+mem[1],55,y+13,16,"#806B45","bold");
+    text(count+"/50",810,y+13,13,"#9B845F");
+    const bw=780/50;
+    for(let i=0;i<50;i++){
+      ctx.fillStyle=checked.includes(i)&&E[i][4].includes(j)
+        ?"#EBC85F":"#EEE8D9";
+      ctx.fillRect(55+i*bw,y+20,bw-1,8);
+    }
+    y+=39;
+  });
+
+  y+=12;
+  box(35,y,830,45,14,"#FFFEFA");
+  text("MY COLLECTED MOMENTS",55,y+29,17,"#806B45","bold");
+  y+=60;
+
+  if(!selected.length){
+    text("今年的收藏，從第一場開始。",55,y,16,"#9B845F");
+    y+=25;
+  }else{
+    selected.forEach(e=>{
+      text(monthNames[e[0]]+"　"+e[1]+"　"+e[2],55,y,14,"#806B45");
+      y+=25;
+    });
+  }
+
+  y+=18;
+  text("PLACES WE MET　"+(cityList.join(" ／ ")||"—"),55,y,14,"#9B845F");
+
+  const finalCanvas=document.createElement("canvas");
+  finalCanvas.width=W*scale;
+  finalCanvas.height=(y+65)*scale;
+  const fctx=finalCanvas.getContext("2d");
+  fctx.drawImage(canvas,0,0);
+  fctx.scale(scale,scale);
+  fctx.fillStyle="#A28D69";
+  fctx.font="12px sans-serif";
+  fctx.textAlign="center";
+  fctx.fillText(
+    "ARKis 2026 · EVERY MOMENT, KEPT IN OUR HEARTS",
+    W/2,y+38
+  );
+
+  const a=document.createElement("a");
+  a.download="ARKis_2026_"+user+"_年度總結.png";
+  a.href=finalCanvas.toDataURL("image/png");
+  a.click();
+}
+</script>
+</body>
+</html>
