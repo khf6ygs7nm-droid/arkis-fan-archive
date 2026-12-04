@@ -1,144 +1,1051 @@
-/* 年度總結：整體緊湊版 */
-#summaryPage .wrap{
-  max-width:500px;
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050D1B">
+<title>ARKis & Kiss · 2026</title>
+
+<style>
+:root{
+  --bg:#050d1b;
+  --panel:#10243b;
+  --line:#365775;
+  --white:#edf6ff;
+  --silver:#b8cee2;
+  --blue:#a9d8ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--white);
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%,#294969 0%,transparent 42%),
+    linear-gradient(150deg,#030916,#0a1c31 65%,#071426);
+  background-attachment:fixed;
+}
+button,input{font:inherit}
+.page{display:none;min-height:100vh;padding:20px 13px 35px}
+.page.active{display:block}
+.wrap{max-width:650px;margin:auto}
+.panel{
+  background:linear-gradient(145deg,#122943,#09192c);
+  border:1px solid #365775;
+  border-radius:25px;
+  box-shadow:0 8px 28px #0005;
+}
+.watermark{
+  text-align:center;
+  color:#819bb5;
+  font-size:9px;
+  letter-spacing:3px;
+  padding:18px 0 5px;
+}
+.watermark b{color:#d9eaff}
+.brand{
+  font-size:48px;
+  font-weight:950;
+  font-style:italic;
+  letter-spacing:7px;
+  background:linear-gradient(100deg,#b8ddff,#fff,#8dbde8);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.kicker{font-size:9px;letter-spacing:4px;color:#a9c5df}
+.sub{font-size:9px;letter-spacing:3px;color:#91abc5}
+
+/* 第一頁 */
+.login{
+  max-width:450px;
+  margin:6vh auto 0;
+  padding:36px 22px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.login:before{
+  content:"";
+  position:absolute;
+  width:250px;height:250px;
+  top:-140px;left:calc(50% - 125px);
+  border-radius:50%;
+  background:#9bd5ff12;
+  filter:blur(30px);
+}
+.logo{
+  width:100px;height:100px;
+  border-radius:50%;
+  margin:27px auto 35px;
+  display:grid;place-items:center;
+  border:2px solid #a9d8ff;
+  background:radial-gradient(circle at 40% 35%,#416c91,#142e4a 65%,#071426);
+  box-shadow:0 0 0 6px #25456166,0 0 30px #78c4ff77,inset 0 0 20px #d4edff33;
+  position:relative;
+}
+.logo:before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border-radius:50%;
+  border:1.5px dashed #b9dcf7;
+}
+.logo span{font-size:38px;filter:drop-shadow(0 0 8px #ffc2d5)}
+.login h2{font-size:17px;letter-spacing:4px;margin:10px 0 12px}
+.login .chineseTitle{
+  font-size:17px;
+  letter-spacing:2px;
+  font-weight:800;
+  color:#d9edff;
+  margin:0 0 22px;
+}
+.login p{
+  font-size:13px;
+  line-height:2;
+  color:#a9bfd3;
+  margin:8px 0 25px;
+}
+.nameInput{
+  width:100%;
+  padding:17px 12px;
+  border-radius:18px;
+  border:1px solid #476987;
+  background:#071629;
+  color:white;
+  text-align:center;
+  letter-spacing:3px;
+  outline:none;
+  font-size:15px;
+}
+.nameInput:focus{
+  border-color:#b3ddff;
+  box-shadow:0 0 0 3px #8bcaff22;
+}
+.nameInput::placeholder{color:#819bb4}
+.primary,.done,.download{
+  border:1px solid #9acdf3;
+  border-radius:40px;
+  background:linear-gradient(110deg,#254c6c,#5787ac,#254c6c);
+  color:white;
+  font-weight:900;
+  letter-spacing:2px;
+  box-shadow:0 5px 20px #0005,0 0 14px #75bfff22;
+}
+.primary{
+  width:100%;
+  padding:17px;
+  margin-top:15px;
+  font-size:14px;
+}
+.tiny{
+  font-size:9px;
+  color:#849db6;
+  margin-top:22px;
+  letter-spacing:3px;
 }
 
-#summaryPage.page{
-  padding:12px 10px 24px;
+/* 活動紀錄 */
+.topline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:16px;
+}
+.smallbrand{
+  font-size:20px;
+  font-weight:950;
+  letter-spacing:3px;
+  color:#d6e9fa;
+  font-style:italic;
+}
+.smallbrand small{
+  display:block;
+  font-size:8px;
+  color:#8eaac4;
+  letter-spacing:2px;
+  margin-top:3px;
+}
+.ghost{
+  border:1px solid #3e5f7d;
+  background:#10243a;
+  color:#c8dced;
+  border-radius:25px;
+  padding:8px 12px;
+  font-size:10px;
+}
+.sectionTitle{font-size:19px;letter-spacing:2px;margin:0 0 5px}
+.hint{font-size:10px;color:#91a9c0;margin:0 0 12px}
+.progress{
+  height:5px;
+  background:#20364d;
+  border-radius:8px;
+  overflow:hidden;
+  margin:10px 0 13px;
+}
+.progress i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#6dbdff,#f0f8ff,#6dbdff);
+}
+.month{
+  margin-bottom:17px;
+  padding:15px 13px 10px;
+  background:linear-gradient(145deg,#11263f,#09182b);
+  border:1px solid #304e6c;
+  border-radius:27px;
+  box-shadow:0 6px 18px #0003;
+}
+.monthHead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 3px 12px;
+}
+.monthName{
+  font-size:19px;
+  font-weight:950;
+  letter-spacing:3px;
+}
+.monthName:after{content:" ✧";color:#a9d9ff}
+.monthNo{font-size:10px;color:#91a9c0;letter-spacing:1px}
+.event{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:13px 9px;
+  margin:6px 0;
+  border-radius:20px;
+  border-bottom:1px dashed #29435e;
+}
+.event.selected{
+  background:linear-gradient(110deg,#1a3a57,#244d70);
+  border:1px solid #4c7393;
+}
+.event input{
+  appearance:none;
+  flex:0 0 48px;
+  width:48px;height:48px;
+  border:3px solid #617d97;
+  border-radius:17px;
+  margin:2px 0 0;
+  background:#081629;
+  position:relative;
+}
+.event input:checked{
+  background:linear-gradient(135deg,#b6e0ff,#5795c6);
+  border-color:#d9f0ff;
+}
+.event input:checked:after{
+  content:"✓";
+  position:absolute;
+  left:8px;top:0;
+  color:#061426;
+  font-size:34px;
+  font-weight:950;
+}
+.evText{flex:1;min-width:0}
+.evTitle{
+  display:block;
+  font-size:14px;
+  font-weight:850;
+  line-height:1.7;
+  color:#e5f0f9;
+}
+.evPlace{
+  font-size:12px;
+  color:#a9c1d6;
+  margin-top:5px;
+  line-height:1.7;
+}
+.attendance{
+  font-size:22px;
+  line-height:1.65;
+  margin-top:5px;
+  letter-spacing:1px;
+  word-break:break-word;
+}
+.stampMark{
+  display:none;
+  font-size:23px;
+  align-self:flex-start;
+  transform:rotate(12deg);
+}
+.event.selected .stampMark{
+  display:block;
+  animation:stamp .35s ease-out;
+}
+@keyframes stamp{
+  0%{transform:scale(2) rotate(-20deg);opacity:0}
+  100%{transform:scale(1) rotate(12deg);opacity:1}
+}
+.done{
+  position:sticky;
+  bottom:10px;
+  width:100%;
+  padding:17px;
+  font-size:14px;
 }
 
-#summaryPage .topline{
-  margin-bottom:9px;
-}
-
+/* 年度總結：整體縮小 */
+#summaryPage.page{padding:12px 10px 24px}
+#summaryPage .wrap{max-width:500px}
+#summaryPage .topline{margin-bottom:9px}
 #summaryPage .summaryHeader{
   padding:13px 10px;
   margin-bottom:7px;
   border-radius:18px;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 0%,#31577b66,transparent 70%),
+    linear-gradient(145deg,#10243d,#08172a);
+  position:relative;
+  overflow:hidden;
 }
-
+#summaryPage .summaryHeader:before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid #42617d66;
+  border-radius:13px;
+  pointer-events:none;
+}
 #summaryPage .headerTop{
   font-size:8px;
   margin-bottom:7px;
   letter-spacing:3px;
+  color:#a8c5e0;
 }
-
 #summaryPage .mainTitle{
   font-size:22px;
   line-height:1.18;
+  letter-spacing:1px;
+  font-weight:950;
+  background:linear-gradient(100deg,#d4e9ff,#fff,#9ccbfA);
+  -webkit-background-clip:text;
+  color:transparent;
 }
-
 #summaryPage .headerSub{
   font-size:8px;
   margin-top:7px;
+  letter-spacing:3px;
+  color:#a9d6ff;
+  font-weight:800;
 }
-
 #summaryPage .headerFoot{
   font-size:6px;
   margin-top:5px;
+  letter-spacing:2px;
+  color:#819bb9;
 }
-
 #summaryPage .stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
   gap:5px;
   margin-bottom:6px;
 }
-
 #summaryPage .stat{
   padding:7px 3px;
   border-radius:11px;
+  text-align:center;
+  border:1px solid #304c67;
+  background:#10243a;
 }
-
 #summaryPage .stat b{
   font-size:14px;
+  display:block;
+  color:#b9e1ff;
 }
-
 #summaryPage .stat span{
   font-size:7px;
+  color:#a2b8cc;
 }
-
 #summaryPage .quickLine{
   padding:7px 9px;
   font-size:8px;
   line-height:1.8;
   margin-bottom:6px;
+  color:#b5c9dc;
+  background:#10243a;
+  border:1px solid #304c67;
+  border-radius:14px;
 }
-
+#summaryPage .quickLine b{color:#e2f1fd}
 #summaryPage .block{
   padding:9px 10px;
   margin-bottom:7px;
   border-radius:15px;
+  background:#10243a;
+  border:1px solid #304c67;
 }
-
 #summaryPage .blockTitle{
   font-size:9px;
   margin-bottom:7px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  letter-spacing:2px;
+  color:#cde3f5;
 }
-
+#summaryPage .blockTitle small{
+  font-size:8px;
+  color:#8faac3;
+  letter-spacing:0;
+}
 #summaryPage .memberGrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
   gap:8px 5px;
 }
-
+#summaryPage .memberBtn{
+  border:0;
+  background:transparent;
+  color:#eaf5ff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  cursor:pointer;
+  padding:1px;
+}
 #summaryPage .memberSeal{
   width:38px;
   height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  border:2px solid #a9d6ff;
+  background:radial-gradient(circle at 35% 25%,#426d96,#142e4d 65%,#09182b);
   box-shadow:0 0 0 2px #6eb8ff22,0 0 9px #6eb8ff55;
+  position:relative;
 }
-
 #summaryPage .memberSeal:before{
+  content:"";
+  position:absolute;
   inset:4px;
+  border:1px solid #c8e6ff88;
+  border-radius:50%;
 }
-
-#summaryPage .memberSeal span{
-  font-size:18px;
-}
-
-#summaryPage .memberBtn{
-  gap:3px;
-  padding:1px;
-}
-
+#summaryPage .memberSeal span{font-size:18px}
 #summaryPage .memberBtn b{
   font-size:8px;
+  letter-spacing:1px;
 }
-
 #summaryPage .memberBtn small{
   font-size:7px;
+  color:#9fb8cf;
 }
-
 #summaryPage .cityGrid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:8px 4px;
 }
-
+#summaryPage .cityItem{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+}
 #summaryPage .citySeal{
   width:37px;
   height:37px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#091629;
+  border:2px dashed #52647a;
+  color:#5f7188;
+  position:relative;
 }
-
-#summaryPage .citySeal span{
-  font-size:15px;
+#summaryPage .citySeal.visited{
+  border:2px solid #a9d6ff;
+  background:radial-gradient(circle at 35% 25%,#426d96,#142e4d 65%,#09182b);
+  box-shadow:0 0 0 2px #6eb8ff22,0 0 9px #6eb8ff55;
 }
-
+#summaryPage .citySeal.visited:before{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border-radius:50%;
+  border:1px solid #c8e6ff88;
+}
+#summaryPage .citySeal span{font-size:15px;z-index:1}
 #summaryPage .cityName{
   font-size:8px;
+  color:#dcebfa;
+  font-weight:750;
+  text-align:center;
 }
-
 #summaryPage .cityCount{
   font-size:7px;
+  color:#9dbceb;
+  min-height:10px;
 }
-
 #summaryPage .monthBars{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
   gap:7px 5px;
 }
-
 #summaryPage .mbar{
   font-size:7px;
+  color:#9cb3c8;
 }
-
 #summaryPage .mbar b{
+  display:block;
   font-size:7px;
+  color:#d4e6f5;
+  margin-bottom:4px;
 }
-
+#summaryPage .track{
+  height:4px;
+  background:#243a50;
+  border-radius:5px;
+  overflow:hidden;
+  margin-top:4px;
+}
+#summaryPage .track i{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#6dbdff,#d8f0ff);
+  border-radius:5px;
+}
 #summaryPage .download{
+  width:100%;
   padding:10px;
+  margin:3px 0 8px;
   font-size:9px;
 }
+#summaryPage .footer{
+  font-size:8px;
+  text-align:center;
+  color:#8fa7be;
+  line-height:1.9;
+  padding:8px 0 3px;
+}
+
+/* 💋 動畫 */
+#fx{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:10;
+}
+.kiss{
+  position:absolute;
+  animation:float 1.25s ease-out forwards;
+  font-size:24px;
+}
+@keyframes float{
+  0%{opacity:0;transform:translateY(10px) scale(.3) rotate(-20deg)}
+  15%{opacity:1}
+  100%{opacity:0;transform:translateY(-110px) scale(1.4) rotate(25deg)}
+}
+
+@media(max-width:390px){
+  .page{padding:15px 11px 25px}
+  .event input{width:42px;height:42px;flex-basis:42px}
+  .evTitle{font-size:13px}
+  .attendance{font-size:20px}
+  #summaryPage .mainTitle{font-size:20px}
+  #summaryPage .monthBars{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+<div id="fx"></div>
+
+<!-- 登入首頁 -->
+<section id="loginPage" class="page active">
+  <div class="wrap">
+    <div class="login panel">
+      <div class="kicker">A LIGHT THAT NEVER FADES</div>
+      <div class="brand">ARKis</div>
+      <div class="sub">2026 · MEMORY COLLECTION</div>
+      <div style="color:#a9d9ff;letter-spacing:8px;margin:18px">✧ ───── ✧</div>
+      <div class="logo"><span>💋</span></div>
+      <h2>ENTER YOUR MEMORY</h2>
+      <div class="chineseTitle">屬於 ARKis 與 Kiss 的 2026</div>
+      <p>每一個相遇，都有自己的光。<br>把這一年值得珍藏的回憶，留在這裡。</p>
+      <input id="username" class="nameInput" maxlength="18" placeholder="YOUR NAME ✧" autocomplete="off">
+      <button class="primary" onclick="enter()">ENTER THE ARCHIVE ✦</button>
+      <div class="tiny">50 MOMENTS · ONE YEAR · ARKis</div>
+    </div>
+    <div class="watermark"><b>ARKis</b>　·　@yuyun_.719</div>
+  </div>
+</section>
+
+<!-- 活動紀錄頁 -->
+<section id="checkPage" class="page">
+  <div class="wrap">
+    <div class="topline">
+      <div class="smallbrand">ARKis<small>2026 MEMORY ARCHIVE</small></div>
+      <button class="ghost" onclick="backHome()">CHANGE NAME</button>
+    </div>
+    <div class="sectionTitle">MY MEMORY LOG ✧</div>
+    <div class="hint" id="hello"></div>
+    <div class="progress"><i id="progressFill"></i></div>
+    <div class="topline">
+      <span class="hint" id="progressText">0 / 50 EVENTS COLLECTED</span>
+      <span class="kicker">2026 · 01—50</span>
+    </div>
+    <div id="eventList"></div>
+    <button class="done" onclick="finish()">COMPLETE · VIEW MY YEAR ✦</button>
+    <div class="watermark"><b>ARKis</b>　·　@yuyun_.719</div>
+  </div>
+</section>
+
+<!-- 年度總結頁 -->
+<section id="summaryPage" class="page">
+  <div class="wrap">
+    <div class="topline">
+      <div class="smallbrand">ARKis<small>2026 MEMORY ARCHIVE</small></div>
+      <button class="ghost" onclick="editAgain()">編輯紀錄</button>
+    </div>
+
+    <div class="summaryHeader panel">
+      <div class="headerTop">2026 ARKis</div>
+      <div class="mainTitle">ONE YEAR,<br>COUNTLESS MEMORIES</div>
+      <div class="headerSub">SEALED IN 2026</div>
+      <div class="headerFoot">ARKis 2026 YEAR IN REVIEW</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="totalStat">0 / 50</b><span>參與活動</span></div>
+      <div class="stat"><b id="cityStat">0</b><span>足跡城市</span></div>
+      <div class="stat"><b id="monthStat">0</b><span>活動月份</span></div>
+    </div>
+
+    <div class="quickLine" id="quickLine"></div>
+
+    <div class="block">
+      <div class="blockTitle">成員出席紀錄 <small>點擊成員徽章</small></div>
+      <div class="memberGrid" id="members"></div>
+    </div>
+
+    <div class="block">
+      <div class="blockTitle">城市足跡 <small>收集你的城市印章</small></div>
+      <div class="cityGrid" id="citySummary"></div>
+    </div>
+
+    <div class="block">
+      <div class="blockTitle">每月紀錄 <small>2026 · JAN—DEC</small></div>
+      <div class="monthBars" id="monthSummary"></div>
+    </div>
+
+    <button class="download" onclick="downloadSummary()">✧ 下載年度回顧圖片</button>
+    <div class="footer">每一個瞬間，都值得被珍藏。<br>ARKis · @yuyun_.719</div>
+    <div class="watermark"><b>ARKis</b>　·　@yuyun_.719</div>
+  </div>
+</section>
+
+<script>
+const members=[
+  ["🦅","Alex"],
+  ["🦒","彫秦"],
+  ["🦁","Mikey"],
+  ["🐆","崇峻"],
+  ["🫎","Vin"],
+  ["🐻‍❄️","雁凱"],
+  ["🦢","東翰"],
+  ["🐍","李定"]
+];
+
+const all=[0,1,2,3,4,5,6,7];
+
+const E=[
+[1,"1/4","出道週年見面會：一起走過的四季","台北",all],
+[1,"1/10","《We Are 我們的除夕夜》演出","台北",all],
+[1,"1/11","《最強的身體》錄製","高雄",[3,4]],
+[2,"2/18","台南關廟山西宮新春晚會","台南",[0,1,3,4,6,7]],
+[3,"3/1","Fan Meeting 高雄場","高雄",all],
+[3,"3/3","臺中媽祖國際觀光文化節 演出","台中",all],
+[3,"3/15","嘉義燈會 演出","嘉義",all],
+[3,"3/21","雲林台西明聖宮 演出","雲林",all],
+[4,"4/26","TPOP 偶像運動會","台北",all],
+[5,"5/9","ARKpocalypis: Era One 專場演唱會","台北",all],
+[5,"5/16","ELLE RUN 風格路跑","台北",all],
+[5,"5/17","苗栗藝陣文化節","苗栗",all],
+[5,"5/18","《轉過頭，幫你擦眼淚》記者會出席","台北",[1,5]],
+[5,"5/23","2026 Hito 流行音樂獎 頒獎典禮","台北",all],
+[5,"5/30","氣候行動全國聯合嘉年華","高雄",all],
+[6,"6/13","施華蔻 X 先喝道 一日店長 出席","台北",all],
+[6,"6/28","鐵玫瑰音樂沙龍講座 出席","桃園",[1,3]],
+[7,"7/4","EASE 一日店長 出席","高雄 FOCUS13",all],
+[7,"7/26","《轉過頭，幫你擦眼淚》終映會","台北",[1,5]],
+[8,"8/1","臺南將軍吼音樂節","台南",all],
+[8,"8/2","2026 T CONCERT /《IDOL MEET FEST 偶像相遇祭》","台北",all],
+[8,"8/8","彰化王功漁火節","彰化",all],
+[8,"8/9","2026 GO STYLE FEST","台北",all],
+[8,"8/16","野孩子音樂節","台北",all],
+[8,"8/19","宜蘭情人節","宜蘭",[0,1,2,3,4,6,7]],
+[8,"8/27","虎尾中元節 演出","雲林",all],
+[8,"8/30","《轉過頭，幫你擦眼淚》簽書會","台北",[1,5]],
+[9,"9/1","2026 壢之慶 演出","桃園",all],
+[9,"9/2","《危城兄弟》媒體試映會","台北",[4]],
+[9,"9/5","Atree 夏樂祭 演出","台北",all],
+[9,"9/8","2026 亞洲 U18 青棒錦標賽 中華隊 V.S 泰國隊 賽事開球","台北",all],
+[9,"9/17","創世基金會公益大使 記者會","台北",all],
+[9,"9/19","超級夜總會 錄影","台北",all],
+[9,"9/19","F.F.O《下過雨之後》握手會 主持","台北",[1]],
+[9,"9/20","臺北時裝周 演出","台北",all],
+[9,"9/26","Saturday《Draw Me Back》握手會 主持","台北",[1]],
+[9,"9/27","野森動物學校 一日助教","高雄",all],
+[10,"10/3","臺北時裝週 VOGUE FNO 出席","台北",all],
+[10,"10/4","咱鬥陣行簽名會","台北",all],
+[10,"10/9","《危城兄弟》大銀幕特別場","台北",[4]],
+[10,"10/17","出口音樂節 演出","台北",all],
+[10,"10/18","Dolfan 學園祭","台北",all],
+[11,"11/7","ARKpocalypis: The Final Chapter | Reunion X Atree","台北",all],
+[11,"11/17–20","海外宣傳行程","越南胡志明市",[1,3,5]],
+[11,"11/26","新竹中華大學校唱","新竹",all],
+[12,"12/5","ATT FUN 肆音樂節 演出","台北",all],
+[12,"12/12","2026 新北歡樂耶誕城 演出","新北",all],
+[12,"12/20","ARKis 2 週年聖誕派對","台北",all],
+[12,"12/31","2027 台南好Young跨年晚會","台南",all],
+[12,"12/31","跨年演出（待公布）","地點待公布",all]
+];
+
+const monthNames=[
+  "","JANUARY","FEBRUARY","MARCH","APRIL","MAY",
+  "JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"
+];
+
+const citiesAll=[
+  "台北","高雄","台南","台中","嘉義","雲林","苗栗",
+  "桃園","彰化","宜蘭","越南胡志明市","新竹","新北"
+];
+
+let user="";
+let checked=[];
+
+function key(){
+  return "arkis_2026_"+encodeURIComponent(user);
+}
+function save(){
+  localStorage.setItem(key(),JSON.stringify(checked));
+}
+function show(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function enter(){
+  const n=document.getElementById("username").value.trim();
+  if(!n){
+    document.getElementById("username").focus();
+    return;
+  }
+  user=n;
+  try{
+    checked=JSON.parse(localStorage.getItem(key())||"[]");
+  }catch(e){
+    checked=[];
+  }
+  checked=checked.filter(i=>Number.isInteger(i)&&i>=0&&i<E.length);
+  document.getElementById("hello").textContent=user+" · YOUR 2026 MEMORY LOG";
+  renderEvents();
+  show("checkPage");
+}
+document.getElementById("username").addEventListener("keydown",e=>{
+  if(e.key==="Enter")enter();
+});
+function backHome(){show("loginPage")}
+
+function renderEvents(){
+  let html="";
+  for(let m=1;m<=12;m++){
+    const rows=E.map((e,i)=>({e,i})).filter(x=>x.e[0]===m);
+    html+=`<section class="month">
+      <div class="monthHead">
+        <span class="monthName">${monthNames[m]}</span>
+        <span class="monthNo">${rows.length} EVENTS</span>
+      </div>`;
+
+    rows.forEach(({e,i})=>{
+      const missing=all.filter(x=>!e[4].includes(x));
+      const animals=e[4].map(x=>members[x][0]).join("");
+      const absent=missing.length
+        ?"　🈚️"+missing.map(x=>members[x][0]).join("")
+        :"";
+      const place=e[3]==="高雄 FOCUS13"?"高雄":e[3];
+
+      html+=`<label class="event ${checked.includes(i)?"selected":""}" id="event${i}">
+        <input type="checkbox" ${checked.includes(i)?"checked":""} onchange="toggle(${i},this.checked)">
+        <span class="evText">
+          <span class="evTitle">✦ ${e[1]}　${e[2]}</span>
+          <div class="evPlace">📍${place}</div>
+          <div class="attendance">${animals}${absent}</div>
+        </span>
+        <span class="stampMark">💋</span>
+      </label>`;
+    });
+    html+="</section>";
+  }
+  document.getElementById("eventList").innerHTML=html;
+  updateProgress();
+}
+
+function toggle(i,on){
+  checked=on
+    ?[...new Set([...checked,i])]
+    :checked.filter(x=>x!==i);
+  save();
+
+  const card=document.getElementById("event"+i);
+  card.classList.toggle("selected",on);
+  if(on)kiss(2);
+  updateProgress();
+}
+function updateProgress(){
+  document.getElementById("progressText").textContent=
+    `${checked.length} / 50 EVENTS COLLECTED`;
+  document.getElementById("progressFill").style.width=
+    checked.length/50*100+"%";
+}
+function finish(){
+  renderSummary();
+  show("summaryPage");
+  kiss(3);
+}
+function editAgain(){show("checkPage")}
+
+function cityKey(city){
+  return city==="高雄 FOCUS13"?"高雄":city;
+}
+function getCityCounts(){
+  const map={};
+  checked.forEach(i=>{
+    const c=cityKey(E[i][3]);
+    if(c==="地點待公布")return;
+    map[c]=(map[c]||0)+1;
+  });
+  return map;
+}
+
+function renderSummary(){
+  const cityCounts=getCityCounts();
+  const visited=Object.keys(cityCounts);
+  const active=[...new Set(checked.map(i=>E[i][0]))];
+  const mc=members.map((m,j)=>
+    checked.filter(i=>E[i][4].includes(j)).length
+  );
+
+  const maxCity=Math.max(0,...Object.values(cityCounts));
+  const topCities=visited.filter(c=>cityCounts[c]===maxCity);
+  const maxMember=Math.max(0,...mc);
+  const topMembers=members
+    .filter((m,j)=>mc[j]===maxMember&&maxMember>0)
+    .map(m=>m[1]);
+
+  document.getElementById("totalStat").textContent=checked.length+"/50";
+  document.getElementById("cityStat").textContent=visited.length;
+  document.getElementById("monthStat").textContent=active.length;
+
+  document.getElementById("quickLine").innerHTML=
+    `<b>年度回顧</b>　參與 ${checked.length}/50 場　·　
+    最常造訪：<b>${topCities.length?topCities.join(" / ")+" ×"+maxCity:"—"}</b>　·　
+    最常見面：<b>${topMembers.length?topMembers.join(" / ")+" · "+maxMember+" 次":"—"}</b>`;
+
+  document.getElementById("members").innerHTML=members.map((m,j)=>
+    `<button class="memberBtn" onclick="kiss(14)">
+      <span class="memberSeal"><span>${m[0]}</span></span>
+      <b>${m[1]}</b>
+      <small>${mc[j]} / 50 場</small>
+    </button>`
+  ).join("");
+
+  document.getElementById("citySummary").innerHTML=citiesAll.map(c=>{
+    const count=cityCounts[c]||0;
+    return `<div class="cityItem">
+      <div class="citySeal ${count?"visited":""}">
+        <span>${count?"💋":""}</span>
+      </div>
+      <span class="cityName">${c}</span>
+      <span class="cityCount">${count?"× "+count+" 場":" "}</span>
+    </div>`;
+  }).join("");
+
+  let mh="";
+  for(let m=1;m<=12;m++){
+    const c=checked.filter(i=>E[i][0]===m).length;
+    mh+=`<div class="mbar">
+      <b>${monthNames[m].slice(0,3)} · ${c} 場</b>
+      <div class="track"><i style="width:${c/10*100}%"></i></div>
+    </div>`;
+  }
+  document.getElementById("monthSummary").innerHTML=mh;
+}
+
+function kiss(n=1){
+  const fx=document.getElementById("fx");
+  for(let i=0;i<n;i++){
+    const k=document.createElement("span");
+    k.className="kiss";
+    k.textContent="💋";
+    k.style.left=(12+Math.random()*76)+"%";
+    k.style.top=(35+Math.random()*50)+"%";
+    k.style.animationDelay=(Math.random()*.22)+"s";
+    fx.appendChild(k);
+    setTimeout(()=>k.remove(),1500);
+  }
+}
+
+/* 匯出年度回顧 PNG */
+function downloadSummary(){
+  const cityCounts=getCityCounts();
+  const visited=Object.keys(cityCounts);
+  const mc=members.map((m,j)=>
+    checked.filter(i=>E[i][4].includes(j)).length
+  );
+  const maxCity=Math.max(0,...Object.values(cityCounts));
+  const topCities=visited.filter(c=>cityCounts[c]===maxCity);
+  const maxMember=Math.max(0,...mc);
+  const topMembers=members
+    .filter((m,j)=>mc[j]===maxMember&&maxMember>0)
+    .map(m=>m[1]);
+
+  const W=900,S=2;
+  const H=2300+checked.length*24;
+  const c=document.createElement("canvas");
+  c.width=W*S;
+  c.height=H*S;
+  const x=c.getContext("2d");
+  x.scale(S,S);
+
+  const bg=x.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,"#030A16");
+  bg.addColorStop(.55,"#0A1D32");
+  bg.addColorStop(1,"#142D46");
+  x.fillStyle=bg;
+  x.fillRect(0,0,W,H);
+
+  function txt(s,a,b,size,color,weight="normal"){
+    x.fillStyle=color;
+    x.font=`${weight} ${size}px sans-serif`;
+    x.fillText(s,a,b);
+  }
+  function box(a,b,w,h,r,color){
+    x.fillStyle=color;
+    x.beginPath();
+    x.roundRect(a,b,w,h,r);
+    x.fill();
+  }
+  function center(s,y,size,color,weight="normal"){
+    x.fillStyle=color;
+    x.font=`${weight} ${size}px sans-serif`;
+    x.textAlign="center";
+    x.fillText(s,W/2,y);
+    x.textAlign="left";
+  }
+
+  box(30,25,840,180,24,"#10243A");
+  center("2026 ARKis",65,13,"#A8C5E0","bold");
+  center("ONE YEAR,",112,38,"#F1F7FF","bold");
+  center("COUNTLESS MEMORIES",153,38,"#F1F7FF","bold");
+  center("SEALED IN 2026",180,14,"#A9D6FF","bold");
+  center("ARKis 2026 YEAR IN REVIEW",196,9,"#819BB9");
+
+  box(30,220,840,94,18,"#10243A");
+  txt("參與活動",55,250,12,"#A9C1D6","bold");
+  txt(checked.length+" / 50",55,290,25,"#D7EDFF","bold");
+  txt("足跡城市",340,250,12,"#A9C1D6","bold");
+  txt(String(visited.length),340,290,25,"#D7EDFF","bold");
+  txt("活動月份",650,250,12,"#A9C1D6","bold");
+  txt(String(new Set(checked.map(i=>E[i][0])).size),650,290,25,"#D7EDFF","bold");
+
+  box(30,330,840,60,15,"#10243A");
+  txt("年度回顧",50,355,13,"#E4F1FC","bold");
+  txt("最常造訪："+(topCities.join(" / ")||"—")+" ×"+maxCity,50,377,12,"#A9D6FF");
+  txt("最常見面："+(topMembers.join(" / ")||"—")+" · "+maxMember+" 次",450,377,12,"#A9D6FF");
+
+  let y=410;
+  box(30,y,840,38,12,"#10243A");
+  txt("成員出席紀錄",50,y+25,14,"#D9EDFF","bold");
+  y+=58;
+
+  members.forEach((m,j)=>{
+    txt(m[0]+"  "+m[1],52,y+13,13,"#EAF5FF","bold");
+    txt(mc[j]+"/50 場",815,y+13,11,"#A9C1D6");
+    const start=52,bw=748/50;
+    for(let i=0;i<50;i++){
+      x.fillStyle=
+        checked.includes(i)&&E[i][4].includes(j)
+        ?"#A9D9FF":"#29425C";
+      x.fillRect(start+i*bw,y+20,bw-1,8);
+    }
+    y+=42;
+  });
+
+  y+=8;
+  box(30,y,840,38,12,"#10243A");
+  txt("城市足跡",50,y+25,14,"#D9EDFF","bold");
+  y+=58;
+
+  citiesAll.forEach((city,i)=>{
+    const count=cityCounts[city]||0;
+    const col=i%4,row=Math.floor(i/4);
+    const xx=75+col*210,yy=y+row*105;
+
+    x.beginPath();
+    x.arc(xx+34,yy+28,27,0,Math.PI*2);
+    x.fillStyle=count?"#193B5D":"#091629";
+    x.fill();
+    x.lineWidth=2;
+    x.strokeStyle=count?"#A9D6FF":"#52647A";
+    x.setLineDash(count?[]:[5,4]);
+    x.stroke();
+    x.setLineDash([]);
+
+    if(count)txt("💋",xx+20,yy+36,20,"#FFFFFF");
+    txt(city,xx+75,yy+25,12,"#EAF5FF","bold");
+    txt(count?"× "+count+" 場":"",xx+75,yy+47,10,"#A9C1D6");
+  });
+
+  y+=Math.ceil(citiesAll.length/4)*105+8;
+  box(30,y,840,38,12,"#10243A");
+  txt("每月紀錄",50,y+25,14,"#D9EDFF","bold");
+  y+=55;
+
+  for(let m=1;m<=12;m++){
+    const count=checked.filter(i=>E[i][0]===m).length;
+    const col=(m-1)%6,row=Math.floor((m-1)/6);
+    const xx=52+col*138,yy=y+row*47;
+    txt(m+"月 · "+count+"場",xx,yy+10,10,"#DCEBFA","bold");
+    box(xx,yy+18,112,6,4,"#29425C");
+    box(xx,yy+18,112*count/10,6,4,"#8BCBFA");
+  }
+
+  y+=112;
+  box(30,y,840,38,12,"#10243A");
+  txt("我的年度回憶",50,y+25,14,"#D9EDFF","bold");
+  y+=58;
+
+  checked.forEach(i=>{
+    const e=E[i];
+    txt(monthNames[e[0]]+"　"+e[1]+"　"+e[2],52,y,11,"#DCEBFA");
+    y+=21;
+  });
+
+  y+=22;
+  center("每一個瞬間，都值得被珍藏。",y,12,"#A9C1D6","bold");
+  center("ARKis · @yuyun_.719",y+22,11,"#819BB9");
+
+  const out=document.createElement("canvas");
+  out.width=W*S;
+  out.height=(y+45)*S;
+  out.getContext("2d").drawImage(c,0,0);
+
+  const a=document.createElement("a");
+  a.download="ARKis_2026_"+user+"_年度回顧.png";
+  a.href=out.toDataURL("image/png");
+  a.click();
+}
+</script>
+</body>
+</html>
